@@ -1,0 +1,90 @@
+POST http://localhost:8080/api/doctors/register
+Content-Type: application/json
+
+{
+  "specialization": "doc1",
+  "experience": 6,
+  "fee": 200,
+  "user": {
+    "name": "Dr doc1",
+    "email": "doc1@gmail.com",
+    "password": "password",
+    "role": "DOCTOR"
+  }
+}
+
+###
+PUT http://localhost:8080/api/doctors/approve/4
+Content-Type: application/json
+
+{
+  "status": "APPROVED"
+}
+
+###
+POST http://localhost:8080/api/patients/register
+Content-Type: application/json
+
+{
+  "user": {
+    "name": "Kiran",
+    "email": "Kiran@gmail.com",
+    "password": "password",
+    "role": "PATIENT"
+  }
+}
+
+###
+POST http://localhost:8080/api/appointments/book
+Content-Type: application/json
+
+{
+  "appointmentTime": "2025-01-15T11:30:00",
+  "doctor": { "id": 4 },
+  "patient": { "id": 2 }
+}
+
+
+###
+POST http://localhost:8080/api/slots/create
+Content-Type: application/json
+
+{
+  "slotTime": "2025-01-20T10:00:00",
+  "doctor": { "id": 4 }
+}
+
+###
+POST http://localhost:8080/api/appointments/book/slot/1
+Content-Type: application/json
+
+{
+  "id": 1
+}
+
+###
+GET http://localhost:8080/api/slots/doctor/4
+
+###
+GET http://localhost:8080/api/appointments/patient/1
+
+###
+GET http://localhost:8080/api/appointments/doctor/4
+
+###
+GET http://localhost:8080/api/doctors
+
+
+###
+GET http://localhost:8080/api/patients
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJtYW5pQGdtYWlsLmNvbSIsInJvbGUiOiJQQVRJRU5UIiwiaWF0IjoxNzY2OTA4NDY0LCJleHAiOjE3NjY5OTQ4NjR9.RXjKB_fMbw69EHzvv3UrKWkMoIWpCSHkuWHvimowLuw
+
+
+###
+POST http://localhost:8080/auth/login
+Content-Type: application/json
+
+{
+  "email": "doc1@gmail.com",
+  "password": "password"
+}
